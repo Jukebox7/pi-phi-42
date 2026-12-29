@@ -21,6 +21,12 @@ Source : archives ZIP publiées par la FDJ ([Loto](https://www.fdj.fr/jeux-de-ti
 
 Le nombre de rangs change selon l'époque : 6 puis 9 au Loto, 12 puis 13 à l'EuroMillions.
 
+## Ce que reçoit le navigateur
+
+`scripts/resume.ts` écrit `src/generated/resume.json` au build. Il contient les statistiques, et pour chaque tirage une ligne compacte : jour (`AAAAMMJJ`), les 5 numéros, puis la Chance ou les étoiles (rien pour un second tirage du Loto). Les gagnants ne sont pas embarqués.
+
+Cette liste sert à dire si une grille est déjà sortie et à repérer les combinaisons sorties deux fois. Les seconds tirages du Loto comptent comme des tirages à part entière.
+
 ## Mise à jour automatique
 
 `.github/workflows/maj.yml` tourne deux fois par jour. `scripts/maj.mjs` :

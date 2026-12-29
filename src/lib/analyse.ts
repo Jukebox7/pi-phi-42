@@ -58,5 +58,12 @@ export function probaRepetition(boules: number) {
   return 1 - aucun;
 }
 
+/** Nombre de paires de tirages identiques (5 numéros) que le hasard seul fait attendre : le paradoxe des anniversaires. */
+export function pairesAttendues(tirages: number, boules: number) {
+  let combinaisons = 1;
+  for (let i = 0; i < 5; i++) combinaisons = (combinaisons * (boules - i)) / (i + 1);
+  return (tirages * (tirages - 1)) / 2 / combinaisons;
+}
+
 /** Demi-largeur de l'intervalle où le pur hasard tombe 95 % du temps. */
 export const margeHasard = (p: number, essais: number) => 1.96 * Math.sqrt((p * (1 - p)) / essais);

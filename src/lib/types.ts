@@ -10,6 +10,18 @@ export interface Tirage {
   n2?: number[];
 }
 
+/**
+ * Un tirage passé, compact : jour (AAAAMMJJ), les 5 numéros triés, puis la Chance ou les étoiles.
+ * Un second tirage du Loto n'a que 6 valeurs.
+ */
+export type Ancien = number[];
+
+export interface Historique {
+  anciens: Ancien[];
+  /** Groupes de tirages ayant exactement les mêmes 5 numéros. */
+  doublons: Ancien[][];
+}
+
 export interface Tranche {
   libelle: string;
   /** Nombre de fois où un numéro était dans cette situation avant un tirage. */
