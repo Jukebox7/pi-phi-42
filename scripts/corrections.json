@@ -1,0 +1,16 @@
+{
+  "loto": [
+    {
+      "source": ["https://resultat.fr/loto/resultats/lundi-04-11-2019", "https://www.lotto.net/fr/loto-francais/resultats/novembre-04-2019"],
+      "raison": "Tirage 2019132 absent des archives FDJ",
+      "tirage": { "d": "2019-11-04", "n": [1, 9, 16, 39, 42], "c": 7, "g": [0, 0, 48, 283, 2192, 13497, 32886, 199162, 455244], "n2": [6, 18, 25, 41, 43], "x": 1 }
+    }
+  ],
+  "euromillions": [
+    {
+      "source": ["https://www.lesbonsnumeros.com/euromillions/resultats/rapports-tirage-1292-vendredi-31-janvier-2020.htm"],
+      "raison": "Gagnants Europe a 0 dans l'archive FDJ",
+      "tirage": { "d": "2020-01-31", "n": [13, 18, 20, 23, 30], "e": [2, 4], "g": [0, 12, 18, 47, 1213, 2571, 2496, 31283, 46534, 98157, 147291, 608229, 1284966], "gf": [0, 4, 9, 6, 294, 553, 533, 6648, 10088, 20560, 30517, 126309, 257549], "x": 1 }
+    }
+  ]
+}

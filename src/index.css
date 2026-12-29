@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+
+@theme {
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-ciel: #bfe0f7;
+  --color-petale: #ffc61a;
+  --color-coeur: #4a2510;
+  --color-graine: #f0c58a;
+  --color-encre: #2a1509;
+  --color-feuille: #1e6b3a;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-encre antialiased; }
+  h1, h2 { @apply font-extrabold tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--color-feuille); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0s !important; }
+}

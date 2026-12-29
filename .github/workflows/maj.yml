@@ -1,0 +1,40 @@
+name: Mise à jour des tirages
+
+on:
+  schedule:
+    # Heures UTC. Un passage tard le soir, un le matin si la FDJ a publié plus tard.
+    - cron: '23 22 * * *'
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maj
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Télécharger, convertir et vérifier
+        run: npm run maj
+      - name: Vérifier que le site se construit
+        run: npm run build
+      - name: Publier les nouveaux tirages
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Aucun nouveau tirage"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: nouveaux tirages"
+          git push origin main
